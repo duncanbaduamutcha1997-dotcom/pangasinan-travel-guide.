@@ -7,6 +7,6 @@ export default defineNuxtConfig({
   },
 
   app: {
-    baseURL: '/discover-pangasinan/'
+    baseURL: '/pangasinan-travel-guide./'
   }
 })
