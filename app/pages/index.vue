@@ -1,3 +1,4 @@
+
 <script setup>
 useHead({
   title: 'Discover Pangasinan',
@@ -12,36 +13,38 @@ useHead({
 
 const config = useRuntimeConfig()
 
+// Normalize the GitHub Pages base URL.
+const baseURL = config.app.baseURL.endsWith('/')
+  ? config.app.baseURL
+  : `${config.app.baseURL}/`
+
 const destinations = [
   {
     name: 'Hundred Islands',
     location: 'Alaminos City',
     description:
       'Explore the famous Hundred Islands, a spectacular collection of islands surrounded by clear waters.',
-    image: `${config.app.baseURL}images/hundred-islands.png`
+    image: `${baseURL}images/hundred-islands.png`
   },
   {
     name: 'Cape Bolinao Lighthouse',
     location: 'Bolinao',
     description:
       'Visit one of Pangasinan’s iconic landmarks and enjoy beautiful coastal views.',
-    image: `${config.app.baseURL}images/bolinao-lighthouse.png`
+    image: `${baseURL}images/bolinao-lighthouse.png`
   },
   {
     name: 'Balungao Hot Spring',
     location: 'Balungao',
     description:
       'Relax and experience the natural warm waters of Balungao surrounded by scenic landscapes.',
-    image: `${config.app.baseURL}images/balungao-hot-spring.png`
+    image: `${baseURL}images/balungao-hot-spring.png`
   }
-
-
 ]
 </script>
 
 <template>
   <main>
-
     <!-- Hero Section -->
     <HeroSection />
 
@@ -101,15 +104,10 @@ const destinations = [
 
         <div class="features">
 
-          <!-- Lightning Fast -->
           <div class="feature">
             <span aria-hidden="true">⚡</span>
-
             <div>
-              <h3>
-                Lightning Fast
-              </h3>
-
+              <h3>Lightning Fast</h3>
               <p>
                 Designed to minimize unnecessary resources
                 and work well on mobile data connections.
@@ -117,15 +115,10 @@ const destinations = [
             </div>
           </div>
 
-          <!-- Mobile First -->
           <div class="feature">
             <span aria-hidden="true">📱</span>
-
             <div>
-              <h3>
-                Mobile First
-              </h3>
-
+              <h3>Mobile First</h3>
               <p>
                 Responsive layouts provide a comfortable
                 experience on phones, tablets, and desktops.
@@ -133,15 +126,10 @@ const destinations = [
             </div>
           </div>
 
-          <!-- Accessibility -->
           <div class="feature">
             <span aria-hidden="true">♿</span>
-
             <div>
-              <h3>
-                Accessible
-              </h3>
-
+              <h3>Accessible</h3>
               <p>
                 Uses semantic HTML, keyboard-friendly navigation,
                 readable contrast, and accessible labels.
@@ -149,15 +137,10 @@ const destinations = [
             </div>
           </div>
 
-          <!-- Deployment -->
           <div class="feature">
             <span aria-hidden="true">🚀</span>
-
             <div>
-              <h3>
-                Deployable
-              </h3>
-
+              <h3>Deployable</h3>
               <p>
                 Built with Nuxt and suitable for modern
                 static and JAMstack-style hosting.
@@ -166,10 +149,8 @@ const destinations = [
           </div>
 
         </div>
-
       </div>
     </section>
-
   </main>
 </template>
 
